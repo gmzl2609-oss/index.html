@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ערב חנוכה חגיגי ופרידה מד"ר רימה מלמד | הפגייה</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik for modern Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebratory touches -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        display: ['Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        hanukkah: {
+                            950: '#090d24',
+                            900: '#0f173d',
+                            800: '#172554',
+                            700: '#1e3a8a',
+                            gold: '#fbbf24',
+                            amber: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'flicker': 'flicker 2s infinite alternate',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        flicker: {
+                            '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.9' },
+                            '50%': { transform: 'scale(1.08) rotate(2deg)', opacity: '1' },
+                            '100%': { transform: 'scale(0.96) rotate(-1deg)', opacity: '0.85' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(30, 58, 138, 0.1) 0px, transparent 50%),
+                radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+            overflow-x: hidden;
+        }
+        .hanukkah-hero {
+            background: linear-gradient(135deg, #090d24 0%, #172554 55%, #1e3a8a 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 61, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+        }
+        .candle-flame {
+            display: inline-block;
+            animation: flicker 1.8s infinite alternate ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f173d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+        .food-card-checkbox:checked + div {
+            border-color: #d97706;
+            background: linear-gradient(to left, #fffbeb, #fef3c7);
+            box-shadow: 0 6px 16px -2px rgba(245, 158, 11, 0.22);
+            transform: translateY(-2px);
+        }
+        .food-card-checkbox:checked + div .check-circle {
+            background-color: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-blue-950">
+
+    <!-- Top Festive Navigation -->
+    <nav class="sticky top-0 z-40 bg-hanukkah-950/95 backdrop-blur-md border-b border-amber-400/30 shadow-lg text-white">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl candle-flame">🕎</span>
+                <div>
+                    <span class="font-display font-bold text-amber-300 text-sm sm:text-base block leading-none">חנוכה בפגייה</span>
+                    <span class="text-[11px] text-blue-200">נפרדים באהבה מד"ר רימה</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#live-menu" class="text-xs sm:text-sm font-semibold text-blue-100 hover:text-amber-300 px-3 py-1.5 rounded-full hover:bg-white/10 transition flex items-center gap-1">
+                    <span>🍩</span>
+                    <span>לוח הכיבוד החי</span>
+                </a>
+                <a href="#rsvp-form" class="text-xs sm:text-sm font-extrabold bg-gradient-to-l from-amber-400 to-yellow-500 text-blue-950 px-4 py-2 rounded-full shadow-md hover:shadow-amber-400/30 hover:scale-105 transition transform">
+                    הרשמה לכיבוד ✨
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hanukkah Hero Section -->
+    <header class="hanukkah-hero relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden text-white">
+        <!-- Festive Starlight & Glowing Orbs -->
+        <div class="absolute top-6 right-8 text-4xl sm:text-5xl opacity-20 animate-spin-slow pointer-events-none">✡️</div>
+        <div class="absolute bottom-10 left-8 text-4xl sm:text-5xl opacity-20 animate-float pointer-events-none">🏮</div>
+        <div class="absolute top-0 right-1/4 w-72 h-72 bg-amber-400 rounded-full mix-blend-screen filter blur-3xl opacity-15 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <!-- Animated Menorah Header Decoration -->
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glass-dark text-amber-300 font-bold text-xs sm:text-sm mb-6 gold-glow animate-float">
+                <span class="candle-flame text-lg">🕯️</span>
+                <span>חג אורים שמח • ערב מחלקתי מיוחד בפגייה</span>
+                <span class="candle-flame text-lg">🕯️</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl text-white leading-tight mb-5 tracking-tight">
+                מדליקים אור של הוקרה ונפרדים מד"ר <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-200 to-amber-400 drop-shadow-sm">רימה מלמד</span>
+            </h1>
+
+            <!-- Subtitle / Story -->
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-blue-100/90 leading-relaxed mb-9 font-normal">
+                בדיוק בחג האורים, אנחנו נפגשים להאיר ולהוקיר חלק משמעותי ובלתי נשכח מחיינו בפגייה, שפורשת לגמלאות! 
+                בתוכנית: הדלקת נרות חגיגית, סופגניות וספינג'ים, אוכל טוב, והרבה צחוק, אור והנאה!
+            </p>
+
+            <!-- Event Key Info Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto mb-9">
+                <div class="glass-dark rounded-2xl p-4 flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        📅
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-blue-200 font-medium">מתי נפגשים?</div>
+                        <div class="font-bold text-white text-base">יום חמישי הבא</div>
+                    </div>
+                </div>
+
+                <div class="glass-dark rounded-2xl p-4 flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        🕢
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-blue-200 font-medium">באיזו שעה?</div>
+                        <div class="font-bold text-white text-base">בשעה 19:30</div>
+                    </div>
+                </div>
+
+                <div class="glass-dark rounded-2xl p-4 flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        🕎
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-blue-200 font-medium">ברוח החג:</div>
+                        <div class="font-bold text-white text-base">נרות, מטעמים וצחוק!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paybox Highlight Card with Exact Link & Quick Copy/Edit -->
+            <div class="max-w-2xl mx-auto bg-gradient-to-l from-amber-50 to-white text-slate-900 border-2 border-amber-400 rounded-3xl p-5 sm:p-6 shadow-2xl gold-glow">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-right">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+                            💳
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">
+                                <span>🪙 דמי חנוכה למתנה ולהוצאות הערב</span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-blue-950 text-lg">קבוצת התשלום בפייבוקס (PayBox)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">לחצו למעבר ישיר לקבוצה של הפגייה והעברת ההשתתפות</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+                        <a id="payboxDirectLink" href="https://links.payboxapp.com/3ofby3MHn8b" target="_blank" rel="noopener noreferrer" onclick="showToast('נפתח קישור לקבוצת הפייבוקס 💳')" class="whitespace-nowrap bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-95 text-white font-bold px-6 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                            <span>לקבוצת הפייבוקס</span>
+                            <span>↗️</span>
+                        </a>
+                        <button type="button" onclick="copyPayboxLink()" title="העתקת קישור הפייבוקס" class="px-3.5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1">
+                            <span>📋 העתק</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 -mt-6 relative z-20 pb-20 space-y-12">
+
+        <!-- Hanukkah Guidelines Banner -->
+        <section class="bg-white border-2 border-amber-300/80 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center gap-4">
+            <div class="text-3xl bg-amber-100 p-3.5 rounded-2xl shadow-inner shrink-0">🍩</div>
+            <div class="space-y-1">
+                <h2 class="font-display font-bold text-blue-950 text-lg">מאירים את השולחן במטעמים – גמישות וכיף!</h2>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    הרשימה היא כללית ויש גמישות – העיקר להביא בכיף ושיהיה טעים וחגיגי! 
+                    <strong class="text-amber-700 underline decoration-amber-400 decoration-2">שימו לב:</strong> אם בחרתם להביא <strong>סלט, מרק, פשטידה, קינוח או אחר</strong> – אנא פרטו בתיבה הייעודית איזה סוג בכוונתכם להביא, לטובת הגיוון ושלא יהיו כפילויות.
+                </p>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="rsvp-form" class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-l from-blue-900 via-amber-400 to-blue-900"></div>
+            
+            <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-amber-600 font-bold text-sm tracking-wide uppercase flex items-center gap-1.5">
+                        <span>🕯️</span> הרשמה לכיבוד והגעה
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-blue-950 mt-1">מה תביאו לשולחן החג שלנו? 🕎🥗</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-1">הרישום מתעדכן מיידית בלוח החי של המחלקה עבור כולם!</p>
+                </div>
+                <div id="syncStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>מחובר ללוח החי</span>
+                </div>
+            </div>
+
+            <form id="partyForm" class="space-y-8" novalidate>
+                <!-- Step 1: Full Name -->
+                <div class="space-y-2">
+                    <label for="staffName" class="block font-bold text-blue-950 text-base sm:text-lg">
+                        1. שם מלא של איש/אשת הצוות <span class="text-rose-500">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="staffName" 
+                        name="staffName"
+                        required
+                        placeholder="לדוגמה: ד״ר יעל כהן / אחות מיכל לוי"
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-base"
+                    >
+                    <p id="nameError" class="hidden text-rose-600 text-sm font-medium">נא להזין שם מלא כדי שנדע מי מביא מה 😊</p>
+                </div>
+
+                <!-- Step 2: Food Multi-Select Grid -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-end gap-2">
+                        <label class="block font-bold text-blue-950 text-base sm:text-lg">
+                            2. מה תרצו להביא? <span class="text-sm font-normal text-slate-500">(ניתן לבחור יותר מאפשרות אחת)</span> <span class="text-rose-500">*</span>
+                        </label>
+                        <span id="selectedCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                            נבחרו 0 פריטים
+                        </span>
+                    </div>
+
+                    <div id="foodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Food items injected dynamically -->
+                    </div>
+                    <p id="foodError" class="hidden text-rose-600 text-sm font-medium">אנא בחרו לפחות פריט אחד מהרשימה 🍽️</p>
+                </div>
+
+                <!-- Step 3: Dish Details -->
+                <div id="detailsContainer" class="space-y-2 bg-slate-50/90 p-5 rounded-2xl border border-slate-200 transition-all">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <label for="dishDetails" class="block font-bold text-blue-950 text-base sm:text-lg">
+                            3. פירוט המנה <span id="detailsRequiredBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 mr-2">מומלץ / חובה למנות מיוחדות</span>
+                        </label>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        חובה עבור: <strong>סלט חי, מרק, פשטידה / קיש, עוגה / קינוח או אחר</strong>. כתבו כאן איזה סוג אתם מביאים כדי שלא יהיו כפילויות!
+                    </p>
+                    <textarea 
+                        id="dishDetails" 
+                        name="dishDetails"
+                        rows="3"
+                        placeholder="לדוגמה: סלט כרוב ושומשום / פשטידת בטטה וגבינות / סופגניות מיני במילוי ריבת חלב..."
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-base mt-2"
+                    ></textarea>
+                    <p id="detailsError" class="hidden text-rose-600 text-sm font-medium">בחרתם מנה שדורשת פירוט (סלט / מרק / פשטידה / קינוח / אחר) – נשמח לדעת איזה סוג כדי למנוע כפילויות!</p>
+                </div>
+
+                <!-- Step 4: Paybox Payment Status -->
+                <div class="space-y-3">
+                    <label class="block font-bold text-blue-950 text-base sm:text-lg">
+                        4. סטטוס תשלום בפייבוקס להוצאות הערב <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payboxStatus" value="paid" class="peer sr-only" checked>
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50/70 transition flex items-center gap-3">
+                                <span class="text-2xl">✅</span>
+                                <div>
+                                    <div class="font-bold text-slate-800">העברתי תשלום בקישור של פייבוקס</div>
+                                    <div class="text-xs text-slate-500">איזה אלופים, תודה רבה!</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payboxStatus" value="later" class="peer sr-only">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition flex items-center gap-3">
+                                <span class="text-2xl">⏳</span>
+                                <div>
+                                    <div class="font-bold text-slate-800">אעביר בהמשך</div>
+                                    <div class="text-xs text-slate-500">לא לשכוח לפני יום חמישי 😉</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button & Google Form Link -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="w-full sm:w-auto flex-1 bg-gradient-to-l from-blue-950 via-blue-900 to-blue-800 hover:from-blue-900 hover:to-blue-700 text-amber-300 border-2 border-amber-400 font-display font-extrabold text-lg py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition flex items-center justify-center gap-2"
+                    >
+                        <span>שליחת רישום ועדכון לוח הכיבוד החי</span>
+                        <span>🕎</span>
+                    </button>
+                    
+                    <a 
+                        href="https://docs.google.com/forms/d/1ge8QN2J0lhp4Qsyc6hrvJ8AjEjB8xhrRrZE4PJ0NamE/viewform" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full sm:w-auto text-center text-sm font-semibold text-slate-500 hover:text-blue-900 px-4 py-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 transition"
+                    >
+                        מעבר לטופס גוגל המקורי ↗
+                    </a>
+                </div>
+            </form>
+        </section>
+
+        <!-- Live Community Menu Board (Real-time Firestore Synced!) -->
+        <section id="live-menu" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-amber-600 font-bold text-sm tracking-wide flex items-center gap-1.5">
+                        <span>✨</span> מתעדכן בזמן אמת לכל צוות הפגייה
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-blue-950 mt-1">
+                        לוח הכיבוד החי של חנוכה 🍩🥗
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">כאן רואים בזמן אמת מה כל אחד מביא – כדי שלא יהיו כפילויות ויהיה שולחן עשיר!</p>
+                </div>
+                
+                <!-- Quick Summary Counter -->
+                <div class="flex items-center gap-3 bg-white px-5 py-3 rounded-2xl shadow-sm border border-amber-200 self-start sm:self-auto">
+                    <div class="text-center px-2">
+                        <div id="totalParticipants" class="font-display font-black text-2xl text-blue-900">0</div>
+                        <div class="text-xs text-slate-500 font-medium">נרשמו</div>
+                    </div>
+                    <div class="h-8 w-px bg-amber-200"></div>
+                    <div class="text-center px-2">
+                        <div id="totalDishes" class="font-display font-black text-2xl text-amber-600">0</div>
+                        <div class="text-xs text-slate-500 font-medium">מנות בשולחן</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex gap-2 overflow-x-auto pb-2" id="filterPills">
+                <button onclick="filterEntries('all', this)" class="filter-btn active px-4 py-2 rounded-full text-sm font-bold bg-blue-950 text-amber-300 border border-amber-400/50 shadow-sm transition whitespace-nowrap">
+                    הכל
+                </button>
+                <button onclick="filterEntries('savory', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 hover:bg-amber-50 border border-slate-200 transition whitespace-nowrap">
+                    🥗 מלוחים, סלטים ומאפים
+                </button>
+                <button onclick="filterEntries('sweet', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 hover:bg-amber-50 border border-slate-200 transition whitespace-nowrap">
+                    🍩 ספינג', עוגות ופירות
+                </button>
+                <button onclick="filterEntries('drinks', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 hover:bg-amber-50 border border-slate-200 transition whitespace-nowrap">
+                    🥤 שתייה
+                </button>
+            </div>
+
+            <!-- Entries Grid -->
+            <div id="entriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-amber-200/60">
+                    <div class="text-3xl mb-2 animate-bounce">🕎</div>
+                    <p class="text-slate-600 font-medium">טוען את לוח הכיבוד המחלקתי...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hanukkah Festive Footer -->
+    <footer class="hanukkah-hero text-blue-100 py-12 px-4 text-center border-t border-amber-400/30">
+        <div class="max-w-3xl mx-auto space-y-3">
+            <div class="text-3xl flex justify-center gap-3">
+                <span class="candle-flame">🕯️</span>
+                <span>🕎</span>
+                <span class="candle-flame">🕯️</span>
+            </div>
+            <h3 class="font-display font-bold text-amber-300 text-xl sm:text-2xl">תודה לד"ר רימה מלמד על שנים של אור ומסירות אינסופית!</h3>
+            <p class="text-sm text-blue-200">חג אורים שמח ופרישה מתוקה ומלאת נחת • באהבה גדולה, צוות הפגייה</p>
+        </div>
+    </footer>
+
+    <!-- Custom Success Modal (No alert()) -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blue-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-amber-400 transform transition-all scale-95 opacity-0" id="successModalCard">
+            <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 animate-bounce border-2 border-amber-300">
+                🕎
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-blue-950 mb-2">חג שמח ואיזה כיף שאתם מגיעים!</h3>
+            <p id="modalSummaryText" class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                הפרטים שלכם נשמרו בהצלחה בלוח הכיבוד של ערב הפרידה מד"ר רימה!
+            </p>
+            <div class="space-y-3">
+                <button onclick="closeModal()" class="w-full py-3.5 px-6 rounded-2xl bg-blue-950 hover:bg-blue-900 text-amber-300 border border-amber-400 font-bold shadow-md transition">
+                    צפייה בלוח הכיבוד החי 👇
+                </button>
+                <a href="https://links.payboxapp.com/3ofby3MHn8b" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-6 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-sm transition">
+                    טרם שילמתי? מעבר לקבוצת הפייבוקס 💳
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-blue-950 text-amber-300 border border-amber-400/50 px-5 py-3 rounded-full shadow-2xl text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <span id="toastMessage">הודעה</span>
+    </div>
+
+    <!-- Firebase SDKs & Real-Time Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Exact options from the Google Form with icons & categories
+        const FOOD_OPTIONS = [
+            { id: 'bread', label: '2 לחמים פרוסים', emoji: '🍞', category: 'savory', needsDetail: false },
+            { id: 'cheese', label: 'פלטת גבינות - גודל צלחת', emoji: '🧀', category: 'savory', needsDetail: false },
+            { id: 'dips', label: '2 מטבלים - ממרח זיתים / פסטו וכו\'', emoji: '🫒', category: 'savory', needsDetail: false },
+            { id: 'salad', label: 'סלט חי', emoji: '🥗', category: 'savory', needsDetail: true },
+            { id: 'soup', label: 'מרק', emoji: '🍲', category: 'savory', needsDetail: true },
+            { id: 'quiche', label: 'פשטידה / קיש', emoji: '🥧', category: 'savory', needsDetail: true },
+            { id: 'pastries', label: '1 ק"ג מאפים מלוחים / 2 חבילות בורקס קפוא באפייה ביתית', emoji: '🥐', category: 'savory', needsDetail: false },
+            { id: 'sfenj', label: 'ספינג\'ים', emoji: '🍩', category: 'sweet', needsDetail: false },
+            { id: 'cake', label: 'עוגה / קינוח', emoji: '🍰', category: 'sweet', needsDetail: true },
+            { id: 'fruit', label: 'מגש פירות', emoji: '🍉', category: 'sweet', needsDetail: false },
+            { id: 'drinks', label: '3 בקבוקי שתייה', emoji: '🥤', category: 'drinks', needsDetail: false },
+            { id: 'water', label: 'שישיית מים', emoji: '💧', category: 'drinks', needsDetail: false },
+            { id: 'other', label: 'אחר (פרטו בשאלה הבאה)', emoji: '✨', category: 'savory', needsDetail: true }
+        ];
+
+        // Fallback/Initial sample entries if DB is empty initially
+        const INITIAL_SEED_ENTRIES = [
+            {
+                id: 'seed-1',
+                name: 'ד"ר נועה שפירא',
+                items: ['סלט חי', '2 לחמים פרוסים'],
+                categories: ['savory'],
+                details: 'סלט יווני עשיר עם גבינת פטה וזיתי קלמטה + לחם מחמצת אגוזים',
+                paybox: 'paid',
+                createdAtMs: Date.now() - 3600000
+            },
+            {
+                id: 'seed-2',
+                name: 'אחות ראשית מירי אברהמי',
+                items: ['פשטידה / קיש'],
+                categories: ['savory'],
+                details: 'קיש בצל וכרישה חם וטעים',
+                paybox: 'paid',
+                createdAtMs: Date.now() - 1800000
+            }
+        ];
+
+        let registrations = [];
+        let currentFilter = 'all';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Initialize UI immediately
+        renderFoodOptions();
+        setupFormListeners();
+
+        // Initialize Firebase Authentication & Firestore Real-Time Listener
+        async function initRealtimeBoard() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    throw new Error("Firebase config missing");
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore operations
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                // RULE 1 & RULE 2: Strict public path, simple collection query without orderBy/limit
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'rima_hanukkah_menu');
+
+                onSnapshot(colRef, (snapshot) => {
+                    const liveItems = [];
+                    snapshot.forEach((docSnap) => {
+                        liveItems.push({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        });
+                    });
+
+                    // Sort in JS memory (newest first)
+                    liveItems.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+                    registrations = liveItems.length > 0 ? liveItems : INITIAL_SEED_ENTRIES;
+                    renderRegistrations();
+                }, (error) => {
+                    console.error("Firestore snapshot error:", error);
+                    registrations = INITIAL_SEED_ENTRIES;
+                    renderRegistrations();
+                });
+
+            } catch (err) {
+                console.warn("Running in standalone mode:", err);
+                registrations = INITIAL_SEED_ENTRIES;
+                renderRegistrations();
+            }
+        }
+
+        initRealtimeBoard();
+
+        // Render the multi-select food cards
+        function renderFoodOptions() {
+            const grid = document.getElementById('foodGrid');
+            grid.innerHTML = FOOD_OPTIONS.map(item => `
+                <label class="cursor-pointer relative group select-none">
+                    <input 
+                        type="checkbox" 
+                        name="foodItem" 
+                        value="${item.label}" 
+                        data-needs-detail="${item.needsDetail}"
+                        data-category="${item.category}"
+                        class="food-card-checkbox sr-only"
+                    >
+                    <div class="h-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 transition-all duration-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl shrink-0 group-hover:scale-110 transition-transform">${item.emoji}</span>
+                            <span class="text-sm font-semibold text-slate-800 leading-snug">${item.label}</span>
+                        </div>
+                        <div class="check-circle w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-transparent shrink-0 transition-colors">
+                            ✓
+                        </div>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        // Setup interactive validation & live submission
+        function setupFormListeners() {
+            const checkboxes = document.querySelectorAll('input[name="foodItem"]');
+            const countBadge = document.getElementById('selectedCountBadge');
+            const detailsBadge = document.getElementById('detailsRequiredBadge');
+            const detailsContainer = document.getElementById('detailsContainer');
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = Array.from(checkboxes).filter(c => c.checked);
+                    countBadge.textContent = `נבחרו ${checked.length} פריטים`;
+                    
+                    const requiresDetails = checked.some(c => c.dataset.needsDetail === 'true');
+                    if (requiresDetails) {
+                        detailsBadge.textContent = 'חובה לפרט עבור הבחירה שלך! *';
+                        detailsBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 mr-2';
+                        detailsContainer.classList.add('border-amber-400', 'bg-amber-50/50');
+                    } else {
+                        detailsBadge.textContent = 'מומלץ / חובה למנות מיוחדות';
+                        detailsBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 mr-2';
+                        detailsContainer.classList.remove('border-amber-400', 'bg-amber-50/50');
+                    }
+
+                    if (checked.length > 0) {
+                        document.getElementById('foodError').classList.add('hidden');
+                    }
+                });
+            });
+
+            // Form Submission
+            document.getElementById('partyForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const nameInput = document.getElementById('staffName');
+                const detailsInput = document.getElementById('dishDetails');
+                const checkedBoxes = Array.from(document.querySelectorAll('input[name="foodItem"]:checked'));
+                const payboxStatus = document.querySelector('input[name="payboxStatus"]:checked').value;
+                const submitBtn = document.getElementById('submitBtn');
+
+                let isValid = true;
+
+                if (!nameInput.value.trim()) {
+                    document.getElementById('nameError').classList.remove('hidden');
+                    nameInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    document.getElementById('nameError').classList.add('hidden');
+                    nameInput.classList.remove('border-rose-500');
+                }
+
+                if (checkedBoxes.length === 0) {
+                    document.getElementById('foodError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('foodError').classList.add('hidden');
+                }
+
+                const needsDetail = checkedBoxes.some(cb => cb.dataset.needsDetail === 'true');
+                if (needsDetail && !detailsInput.value.trim()) {
+                    document.getElementById('detailsError').classList.remove('hidden');
+                    detailsInput.classList.add('border-rose-500');
+                    isValid = false;
+                } else {
+                    document.getElementById('detailsError').classList.add('hidden');
+                    detailsInput.classList.remove('border-rose-500');
+                }
+
+                if (!isValid) {
+                    window.showToast('נא להשלים את שדות החובה המסומנים באדום 🙏');
+                    return;
+                }
+
+                const selectedLabels = checkedBoxes.map(cb => cb.value);
+                const selectedCategories = [...new Set(checkedBoxes.map(cb => cb.dataset.category))];
+
+                const newEntryData = {
+                    name: nameInput.value.trim(),
+                    items: selectedLabels,
+                    categories: selectedCategories,
+                    details: detailsInput.value.trim(),
+                    paybox: payboxStatus,
+                    createdAtMs: Date.now(),
+                    uid: currentUser ? currentUser.uid : 'guest'
+                };
+
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70');
+
+                try {
+                    if (db && currentUser) {
+                        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'rima_hanukkah_menu');
+                        await addDoc(colRef, {
+                            ...newEntryData,
+                            createdAt: serverTimestamp()
+                        });
+                    } else {
+                        registrations.unshift({ id: Date.now().toString(), ...newEntryData });
+                        renderRegistrations();
+                    }
+
+                    // Trigger Hanukkah Gold & Blue Confetti
+                    if (typeof confetti === 'function') {
+                        confetti({
+                            particleCount: 100,
+                            spread: 75,
+                            colors: ['#fbbf24', '#f59e0b', '#1e3a8a', '#38bdf8', '#ffffff'],
+                            origin: { y: 0.6 }
+                        });
+                    }
+
+                    document.getElementById('modalSummaryText').innerHTML = `
+                        תודה <strong>${escapeHtml(newEntryData.name)}</strong>!<br>
+                        רשמנו שתביאו: <span class="text-amber-700 font-bold">${escapeHtml(newEntryData.items.join(', '))}</span>.
+                    `;
+                    window.openModal();
+
+                    e.target.reset();
+                    countBadge.textContent = 'נבחרו 0 פריטים';
+                    detailsBadge.textContent = 'מומלץ / חובה למנות מיוחדות';
+                    detailsBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 mr-2';
+                    detailsContainer.classList.remove('border-amber-400', 'bg-amber-50/50');
+                } catch (err) {
+                    console.error("Failed to save entry:", err);
+                    window.showToast('אירעה שגיאה בשמירה, אנא נסו שוב.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70');
+                }
+            });
+        }
+
+        // Format relative Hebrew time
+        function formatTimeAgo(ms) {
+            if (!ms) return 'נרשם לאחרונה';
+            const diffSec = Math.floor((Date.now() - ms) / 1000);
+            if (diffSec < 60) return 'נוסף הרגע ✨';
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `לפני ${diffMin} דקות`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `לפני ${diffHr} שעות`;
+            return 'נרשם לאירוע';
+        }
+
+        // Filter community board
+        window.filterEntries = function(category, btnEl) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 hover:bg-amber-50 border border-slate-200 transition whitespace-nowrap';
+            });
+            if (btnEl) {
+                btnEl.className = 'filter-btn active px-4 py-2 rounded-full text-sm font-bold bg-blue-950 text-amber-300 border border-amber-400/50 shadow-sm transition whitespace-nowrap';
+            }
+            renderRegistrations();
+        };
+
+        // Render the live community food board
+        function renderRegistrations() {
+            const container = document.getElementById('entriesContainer');
+            const totalParticipantsEl = document.getElementById('totalParticipants');
+            const totalDishesEl = document.getElementById('totalDishes');
+
+            totalParticipantsEl.textContent = registrations.length;
+            const totalDishesCount = registrations.reduce((acc, curr) => acc + (curr.items ? curr.items.length : 0), 0);
+            totalDishesEl.textContent = totalDishesCount;
+
+            const filtered = currentFilter === 'all' 
+                ? registrations 
+                : registrations.filter(r => r.categories && r.categories.includes(currentFilter));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-white rounded-3xl border border-dashed border-amber-300">
+                        <div class="text-3xl mb-2">🍩</div>
+                        <p class="text-slate-600 font-medium">עדיין לא נרשמו פריטים בקטגוריה זו. הדליקו את הנר הראשון והירשמו!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(entry => {
+                const payboxBadge = entry.paybox === 'paid'
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ שולם בפייבוקס</span>`
+                    : `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">⏳ יעביר בהמשך</span>`;
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-200/70 hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-900 to-amber-500 text-white font-bold flex items-center justify-center text-sm shrink-0 shadow-sm">
+                                        ${escapeHtml((entry.name || '?').charAt(0))}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-blue-950 text-base">${escapeHtml(entry.name)}</h3>
+                                        <span class="text-xs text-slate-400">${escapeHtml(formatTimeAgo(entry.createdAtMs))}</span>
+                                    </div>
+                                </div>
+                                ${payboxBadge}
+                            </div>
+
+                            <!-- Food Tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${(entry.items || []).map(item => {
+                                    const meta = FOOD_OPTIONS.find(f => f.label === item);
+                                    const emoji = meta ? meta.emoji : '🍴';
+                                    return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-blue-950 text-xs sm:text-sm font-semibold border border-amber-200/80">
+                                        <span>${emoji}</span>
+                                        <span>${escapeHtml(item)}</span>
+                                    </span>`;
+                                }).join('')}
+                            </div>
+
+                            <!-- Dish Specific Details -->
+                            ${entry.details ? `
+                                <div class="bg-slate-50 rounded-2xl p-3 text-sm text-slate-700 border border-slate-200/70">
+                                    <span class="font-bold text-amber-700 text-xs block mb-0.5">פירוט המנה:</span>
+                                    "${escapeHtml(entry.details)}"
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Copy Paybox Link using execCommand for iframe compatibility
+        window.copyPayboxLink = function() {
+            const link = document.getElementById('payboxDirectLink').href;
+            const tempInput = document.createElement('input');
+            tempInput.value = link;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                window.showToast('קישור הפייבוקס הועתק! 📋');
+            } catch (err) {
+                window.showToast('לא ניתן להעתיק אוטומטית');
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        // Modal Controls
+        window.openModal = function() {
+            const modal = document.getElementById('successModal');
+            const card = document.getElementById('successModalCard');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        window.closeModal = function() {
+            const modal = document.getElementById('successModal');
+            const card = document.getElementById('successModalCard');
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.getElementById('live-menu').scrollIntoView({ behavior: 'smooth' });
+            }, 200);
+        };
+
+        // Toast Notification
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        };
+
+        // Utility to prevent XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
+
